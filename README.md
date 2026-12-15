@@ -1,16 +1,27 @@
-# React + Vite
+# Remote Jobs · W11-D1
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Esercizio W11-D1: Redux con Redux Toolkit. Le aziende preferite sono nello store, le offerte restano nello stato dei componenti.
 
-Currently, two official plugins are available:
+- **Passo 1** `src/redux/favouritesReducer.handwritten.js`: reducer, action type e action creator scritti a mano (come nella slide "Esempio reducer"). Non è collegato allo store: serve per il confronto.
+- **Passo 2** `src/redux/favouritesSlice.js`: la stessa logica con `createSlice` (Immer, action type `favourites/…` generati).
+- `src/redux/store.js`: `configureStore({ reducer: { favourites } })`; il `Provider` è in `main.jsx`.
+- I componenti leggono con `useSelector` e scrivono con `dispatch(addFavourite(nome))`.
+- `CompanySearchResults` dipende da `companyName` (`useParams`): cambiando azienda la lista si ricarica.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requisiti
 
-## React Compiler
+Node.js 22.22 o superiore (consigliato Node 24 LTS).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Avvio
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Script
+
+- `npm run dev`: server di sviluppo su http://localhost:5173
+- `npm run build`: build di produzione in `dist/`
+- `npm run preview`: anteprima della build
+- `npm run lint`: controllo del codice con oxlint (regole degli hook incluse)
